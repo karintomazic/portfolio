@@ -11,12 +11,17 @@ interface Service {
 }
 
 const stats: Stat[] = [
-  { value: '7+', label: 'years on the web' },
+  { value: '7.5', label: 'years on the web' },
   { value: '5+', label: 'client projects' },
   { value: '3', label: 'live Next.js projects' },
 ];
 
 const services: Service[] = [
+  {
+    title: 'Project planning',
+    text: 'Breaking features into tasks, estimating with story points and planning two-week sprints in Jira.',
+    icon: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
+  },
   {
     title: 'Frontend development',
     text: 'Responsive, maintainable interfaces with React, Next.js and TypeScript.',
@@ -26,11 +31,6 @@ const services: Service[] = [
     title: 'Testing & accessibility',
     text: 'Storybook, Vitest, React Testing Library and Playwright.',
     icon: '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
-  },
-  {
-    title: 'AI-assisted development',
-    text: 'Claude and Codex for speed; my time goes to architecture and review.',
-    icon: '<path d="M12 5c.5 4.5 2.5 6.5 7 7-4.5.5-6.5 2.5-7 7-.5-4.5-2.5-6.5-7-7 4.5-.5 6.5-2.5 7-7Z"/>',
   },
 ];
 ---
@@ -48,13 +48,14 @@ const services: Service[] = [
       id="about-heading"
       class="mt-3 font-serif text-3xl text-balance text-primary"
     >
-      Seven years of client work. Now building AI-first.
+      Seven and a half years inside software projects.
     </h2>
     <p class="mt-5 leading-relaxed text-ink-muted">
-      I've spent over seven years building websites at agencies, first with
-      WordPress, then with Drupal for enterprise clients. Today I work with
-      React, Next.js and TypeScript: I design the system, direct AI agents to
-      build it, and rely on tests to keep the output honest.
+      I built websites at agencies, first with WordPress, then with Drupal for
+      enterprise clients, and later with React, Next.js and TypeScript. For one
+      client, a startup, I also did the planning for our team of five for about
+      a year: tasks, estimates and two-week sprints. That's the work I'm moving
+      into now.
     </p>
     <dl class="mt-8 grid grid-cols-3 gap-4">
       {stats.map((stat) => (
