@@ -19,13 +19,13 @@ export interface StorySection {
 }
 
 export const intro =
-  "I'm a frontend developer from Maribor, Slovenia. I build accessible, well-tested web interfaces with React, Next.js and TypeScript.";
+  "I'm a frontend developer from Maribor, Slovenia, moving into project management. I know how software gets built from the inside, and now I want to help teams plan it and deliver it.";
 
 export const facts: Fact[] = [
-  { value: '7+', label: 'years building for the web' },
+  { value: '7.5', label: 'years building for the web' },
   { value: '5+', label: 'long-running client projects' },
   { value: '3', label: 'Next.js projects live in production' },
-  { value: 'Remote', label: 'from Maribor, Slovenia' },
+  { value: 'Hybrid', label: 'or remote, from Maribor, Slovenia' },
 ];
 
 export const story: StorySection[] = [
@@ -41,7 +41,13 @@ export const story: StorySection[] = [
     heading: 'How I work now',
     paragraphs: [
       'Over the last year and a half my work changed a lot. I moved to React, Next.js and TypeScript, and to an AI-assisted workflow with Claude and Codex. I now spend less time typing code and more time on the parts that matter: architecture, data models, how the pieces fit together, and reviewing what gets generated. Tests are what make that workflow trustworthy, so I build components in Storybook and test them with Vitest, React Testing Library and Playwright.',
-      "Right now I'm deepening my TypeScript and extending into the backend with Node.js and NestJS.",
+    ],
+  },
+  {
+    heading: 'Where I am going',
+    paragraphs: [
+      'For one of my clients, a startup, I also took on the planning for our team of five for about a year, on top of frontend and design. I broke features into epics, stories and tasks in Jira, the team estimated them with story points, and we worked in two-week sprints with a demo at the end of each one. That was the part I enjoyed most: making sure everyone knows what to do next and that the most important work gets done.',
+      "So now I'm moving into project management, with technical project management as my long-term goal. I'm completing the Google Project Management Professional Certificate, and next I'm taking the PSM I (Scrum Master) exam.",
     ],
   },
   {

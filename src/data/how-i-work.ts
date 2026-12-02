@@ -9,7 +9,7 @@ export interface Step {
 }
 
 export const intro =
-  "I'm in charge of the code, and I use AI to work faster. Here's how I get from an idea to something I'm happy to ship.";
+  "I plan the work, stay in charge of the code, and use AI to work faster. Here's how I get from an idea to something I'm happy to ship.";
 
 export const steps: Step[] = [
   {
@@ -21,6 +21,8 @@ export const steps: Step[] = [
       'On my own projects, I write a plan and sketch the pages on my iPad.',
       'I build a moodboard on Pinterest with inspiration, colours, fonts and the overall vibe of the project.',
       'On an existing team project, I start by reading the codebase and talking to the people already working on it, so I know what is expected of me, what the goal is and what the client wants.',
+      'I break features into epics, stories and small tasks in Jira. When tasks are small, estimates stay realistic and requirements stay clear.',
+      'We estimate with story points, plan two-week sprints and show what is finished in a demo at the end of each one.',
     ],
   },
   {
@@ -41,7 +43,7 @@ export const steps: Step[] = [
     title: 'Test',
     summary: 'Tests are what make an AI-assisted workflow trustworthy.',
     points: [
-      'Every component gets a Storybook story and unit tests.',
+      'On my React projects, components get Storybook stories and tests.',
       'I write the tests after building a feature, then fix whatever they catch.',
       'I also ask AI to check for spelling mistakes and the small details that are easy to miss.',
     ],

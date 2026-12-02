@@ -10,12 +10,12 @@ interface Props {
 
 const {
   title,
-  description = 'Frontend developer from Maribor, Slovenia, building accessible, well-tested interfaces with React, Next.js and TypeScript.',
+  description = 'Frontend developer from Maribor, Slovenia, moving into project management. 7.5 years in web projects, with Agile, Scrum, React, Next.js and TypeScript.',
 } = Astro.props;
 
 const fullTitle = title
   ? `${title} | Karin Tomazic`
-  : 'Karin Tomazic | Frontend Developer';
+  : 'Karin Tomazic | Frontend Developer & Project Management';
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL('/og-image.png', Astro.site);
