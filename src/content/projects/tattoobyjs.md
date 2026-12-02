@@ -3,7 +3,7 @@ title: Tattoo Studio by JS
 summary: Tattoo studio website
 description: Website for a tattoo studio in Maribor, with a portfolio, aftercare products and booking info. The studio edits all the content itself.
 badge: Client project
-role: Solo developer, design together with the client
+role: Solo developer and project lead, design together with the client
 tags: [Next.js, React, TypeScript, PocketBase, Tailwind CSS, Storybook, Vitest]
 cover: ../../assets/projects/tattoobyjs.png
 coverAlt: Tattoo Studio by JS home page with a large tattoo photo and the studio name
@@ -21,6 +21,16 @@ A website for a tattoo studio in Maribor, Slovenia. Visitors can browse the port
 The artist is a friend of a friend, who recommended me. He had opened the studio about a year earlier and had no website yet, so I built it from scratch: I designed it together with him, then developed and deployed it myself.
 
 After the first version went live, I rebuilt the code underneath. It looks the same to visitors, but it's now in strict TypeScript, every component has Storybook stories and tests, and it went through a full accessibility pass.
+
+## How I ran the project
+
+I was the only person on the project, so I also managed it, from the first call to the handover. From the first call to launch took about two months.
+
+- **Requirements.** In our first call, he showed me websites he liked and told me what he liked about each one. I gathered everything I needed in that first meeting.
+- **A plan we made together.** In the second meeting I presented my idea for the site. We went through the content and photos he had sent me, and made a basic plan together of what goes where on each page.
+- **Regular check-ins.** While I built the site, we met several times so I could show him the progress and we could discuss the next steps.
+- **Changes and budget.** We agreed on a fixed budget at the start. When he asked for changes, I explained what I needed from him and how much time it would take. Because the scope was clear from the start, the changes stayed small.
+- **Handover.** When the site was finished, we met in person and I walked him through the PocketBase dashboard: how to add images, edit content and keep the site up to date. He knows he can contact me with any questions.
 
 ## Key decisions
 
