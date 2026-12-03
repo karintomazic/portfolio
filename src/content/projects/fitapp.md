@@ -3,7 +3,7 @@ title: Fitapp
 summary: Calorie and macro tracker
 description: A personal calorie and macro tracker for my phone, with burned calories synced from my Apple Watch. Anyone can run their own free copy.
 badge: Web app
-role: Solo, design and development
+role: Solo, product, design and development
 tags: [Next.js, React, TypeScript, Drizzle, Postgres, Tailwind CSS, PWA]
 cover: ../../assets/projects/fitapp.png
 coverAlt: Fitapp home screen showing calories eaten against the daily goal, a week strip, and carbs, protein and fat rings
@@ -20,6 +20,16 @@ A calorie and macro tracker I built for myself. At a glance on my phone, it show
 
 It started as an app just for me. Now it has a public landing page and a setup guide, so anyone with an Apple Watch can run their own copy in about 15 minutes, without writing code. My own copy stays password protected, since it holds my personal data.
 
+## How I ran the project
+
+I was the only person on this project and its first user, so I also made all the product decisions. I planned it, designed it and built it in small steps.
+
+- **Starting from a real need.** I tried other calorie apps, but none of them did what I personally needed. So for about a month I wrote everything down on paper and thought about which features I would really use.
+- **A small first version.** Two things came first: seeing my macros and my calorie deficit, and a clear, simple way to log meals. A lot of my meals repeat, so I added a food library where I save a food once and then just pick it. The first version took about 10 days.
+- **Use it, then improve it.** I used it every day on my phone. After about two months I planned a second round: a new design, plus the features that make it a complete app (calendar, settings, login screen and dark mode). It was also a chance to practise building a full product from start to finish.
+- **Sharing it the simple way.** Version one has no user accounts. Instead of building them right away, I made a landing page and a setup guide, so friends and family can run their own copy and use it too.
+- **What I left for later.** User accounts and logins. They are the next step.
+
 ## Stack
 
 Next.js 16 (App Router, Server Actions), React 19, TypeScript, Drizzle ORM with Postgres on Neon, Tailwind CSS v4, deployed on Vercel. It's a PWA, installed on my iPhone from Safari with Add to Home Screen.
@@ -35,6 +45,20 @@ Next.js 16 (App Router, Server Actions), React 19, TypeScript, Drizzle ORM with 
 
 - **It feels like an app on the phone.** When the home screen app is reopened, it refreshes its data, and if a new version was deployed it reloads itself.
 
-[//]: # 'TODO: ## How I used AI'
+## How I used AI
+
+I built Fitapp with Claude Code. I decided what the app needed and how it should work, and the design is all mine. I read the code it wrote, changed what I didn't like, and then decided what to build next.
+
 [//]: # 'TODO: ## Testing and accessibility'
-[//]: # 'TODO: ## What I learned / next steps'
+
+## What I learned
+
+- **Planning in steps.** A small first version, real use, then the next round. I got better at splitting the work into steps and doing them one by one.
+- **Running a project from start to finish**, from notes on paper to an app I use every day.
+- **Apple Shortcuts.** How to build one and use it to send my Apple Watch data to the app.
+- **Deploying on Vercel**, and a lot of coding practice along the way.
+
+## Next steps
+
+- User accounts and logins, so people can use Fitapp without setting up their own copy.
+- Automated tests and an accessibility check.
