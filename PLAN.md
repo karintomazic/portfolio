@@ -37,7 +37,7 @@ Every case study gets a "How I ran the project" section: the client and their go
 
 - [x] Tattoo Studio by JS: "How I ran the project" written
 - [x] Fitapp: write it as a **product** story: who it's for, what went into the first version and what waited, how I decided what to build next. Plus the 3 empty sections: "How I used AI", "Testing and accessibility", "What I learned"
-- [ ] Fitapp: "Testing and accessibility" section, after I add tests to the Fitapp repo (written 3 Dec: How I ran the project, How I used AI, What I learned, Next steps)
+- [x] Fitapp: "Testing and accessibility" section (added 3 Dec: 93 tests in the Fitapp repo, Storybook + axe, Playwright, contrast and screen reader fixes)
 - [ ] IOBI (when it's live): best PM story so far: real client (family business), 3 languages, requirements, timeline, handover. Then set `draft: false` and add the live link
 - [ ] Add a **result** to each case study where possible (launched on time, client feedback, what the client can now do alone)
 
@@ -115,7 +115,7 @@ Kept so I can see how the plan changed. Ticked items were checked in the code on
 - [x] Hero: one sentence on who I am and what I do (now with the PM direction)
 - [x] About: environmental engineering → WordPress → Drupal → React/TypeScript → AI workflow → project management
 - [x] Case study: tattoobyjs
-- [ ] ~~Case study: react-onboarding-nextjs~~ → replaced by Fitapp (only "Testing and accessibility" left, see Next steps 1)
+- [ ] ~~Case study: react-onboarding-nextjs~~ → replaced by Fitapp (all sections written 3 Dec)
 - [ ] Case study: iobi (draft now, publish when live) → see Next steps 1
 - [x] "How I work" page (now starts with planning, Jira and sprints)
 - [x] CV as PDF (PM CV and dev CV)

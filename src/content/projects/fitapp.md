@@ -4,7 +4,19 @@ summary: Calorie and macro tracker
 description: A personal calorie and macro tracker for my phone, with burned calories synced from my Apple Watch. Anyone can run their own free copy.
 badge: Web app
 role: Solo, product, design and development
-tags: [Next.js, React, TypeScript, Drizzle, Postgres, Tailwind CSS, PWA]
+tags:
+  [
+    Next.js,
+    React,
+    TypeScript,
+    Drizzle,
+    Postgres,
+    Tailwind CSS,
+    PWA,
+    Vitest,
+    Storybook,
+    Playwright,
+  ]
 cover: ../../assets/projects/fitapp.png
 coverAlt: Fitapp home screen showing calories eaten against the daily goal, a week strip, and carbs, protein and fat rings
 panel: bg-surface
@@ -49,7 +61,20 @@ Next.js 16 (App Router, Server Actions), React 19, TypeScript, Drizzle ORM with 
 
 I built Fitapp with Claude Code. I decided what the app needed and how it should work, and the design is all mine. I read the code it wrote, changed what I didn't like, and then decided what to build next.
 
-[//]: # 'TODO: ## Testing and accessibility'
+## Testing and accessibility
+
+I use the app every day on my phone, so I test it by hand all the time. In December I also added 93 automated tests:
+
+- **Unit tests** (Vitest) for the logic that is easy to get wrong: local dates and time zones, macros per gram, numbers typed with a comma, the login cookie and the Apple Watch sync.
+- **Component tests** (React Testing Library) for the parts that do something: the dark mode switch, the sync key generator and the refresh when the app reopens.
+- **Storybook** with a story for every component, in light and dark mode. Every story is also a test: axe fails it if it finds an accessibility problem, colour contrast included.
+- **Playwright** opens the public pages on desktop and phone sizes, runs axe on them in both themes, and checks that private pages stay private.
+
+In the same round I fixed the accessibility problems:
+
+- **Contrast.** Some text and button colours were too light. I made them darker in light mode and lighter in dark mode, so all text passes WCAG AA (4.5:1).
+- **Screen readers.** A macro tag that shows "C 27.5" is now read as "carbs 27.5 g", and a day in the week strip is read as "Monday 30 November, food logged" instead of just "30".
+- **Structure and messages.** Every page has a main landmark, and "Settings saved" or an error message is announced when it appears.
 
 ## What I learned
 
@@ -61,4 +86,3 @@ I built Fitapp with Claude Code. I decided what the app needed and how it should
 ## Next steps
 
 - User accounts and logins, so people can use Fitapp without setting up their own copy.
-- Automated tests and an accessibility check.
