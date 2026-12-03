@@ -1,101 +1,178 @@
 # Portfolio plan: karintomazic.com
 
-**Stack:** Astro + TypeScript (strict) + Tailwind + React (islands only for interactive parts)
-**Goal:** a portfolio that proves what my LinkedIn says: React/Next.js/TypeScript, AI-assisted workflow, tested UI, accessibility and good design.
-**Pace:** ~4 weeks, 2–3 h/day, next to the TypeScript course and interview prep.
-**Projects to feature:** tattoobyjs (live) · iobi (live ~December) · react-onboarding-nextjs (Storybook & testing showcase)
+**Goal:** get a job. Mostly project management roles (junior PM, later technical PM), but a frontend role is also welcome.
+**Positioning:** "Frontend Developer, moving into project management". The site leads with how I plan and run projects, and the frontend work proves I understand how software gets built.
+**Stack:** Astro + TypeScript (strict) + Tailwind, Docker + nginx on Coolify (Hetzner)
+**Status (3 Dec 2026):** live at https://karintomazic.com, auto-deploys on every push to `main`.
 
-How I work on it: I run every command myself, commit after every step, and push to GitHub myself.
+How I work on it: Claude makes the changes, I review them, commit and push myself.
 
 ---
 
-## Phase 1: Setup (days 1–2)
+## Who reads this site and what they need to see
 
-- [x] Create the Astro project (`npm create astro@latest portfolio`)
-- [x] Add integrations: Tailwind, React, sitemap (`npx astro add ...`)
+**PM recruiter / hiring manager (main reader)**, usually in under a minute:
+
+1. That I'm moving into PM, and why it makes sense (hero, About)
+2. Proof I have already planned and run projects: scope, timeline, budget, stakeholders, sprints
+3. PM tools and methods I know (Jira, Scrum, Trello, Asana, Notion, Figma)
+4. Training: Google Project Management Certificate, PSM I next
+5. That I communicate clearly: the writing on the site itself is the proof
+
+**Frontend hiring manager (second reader):**
+
+1. Real projects that are live, with code on GitHub
+2. React, Next.js, TypeScript, testing, accessibility
+3. A site that is itself fast and accessible
+
+Rule for new content: **lead with the PM story, keep the technical details below it**, so both readers find what they need.
+
+---
+
+## Next steps (in this order)
+
+### 1. PM proof in the case studies
+
+Every case study gets a "How I ran the project" section: the client and their goal, scope and what was left out, timeline, budget, how I kept the client updated, how changes were handled, and the result.
+
+- [x] Tattoo Studio by JS: "How I ran the project" written
+- [x] Fitapp: write it as a **product** story: who it's for, what went into the first version and what waited, how I decided what to build next. Plus the 3 empty sections: "How I used AI", "Testing and accessibility", "What I learned"
+- [x] Fitapp: "Testing and accessibility" section (added 3 Dec: 93 tests in the Fitapp repo, Storybook + axe, Playwright, contrast and screen reader fixes)
+- [ ] IOBI (when it's live): best PM story so far: real client (family business), 3 languages, requirements, timeline, handover. Then set `draft: false` and add the live link
+- [ ] Add a **result** to each case study where possible (launched on time, client feedback, what the client can now do alone)
+
+### 2. Case study: planning for a startup team
+
+This is my strongest PM experience, but right now it is only one paragraph on the About page.
+
+**Decided 3 Dec: not on the portfolio.** I don't want to share much about my agency client work on a public site. It stays on the CV and I talk about it in interviews.
+
+- [ ] ~~New case study (no client name, no money): about a year planning for a team of 5~~ → dropped, CV and interviews only
+- [ ] ~~Only real facts from me, nothing invented~~ → dropped with the case study
+- [ ] ~~Show it first or second on the Projects page~~ → dropped with the case study
+
+### 3. Show PM work, not just tell
+
+Developers show code. PMs show plans. Pick 2–3 real examples (blurred or anonymised if needed):
+
+- [ ] A project plan or timeline (e.g. IOBI)
+- [ ] A Jira or Trello board screenshot, or how I split one feature into stories and tasks
+- [ ] Something from the Google PM course (project charter, RACI chart, risk list)
+
+### 4. Certificates
+
+- [ ] Certificates section (About page, maybe also Home): Google Project Management Certificate (add the badge/link when finished), PSM I when passed
+- [ ] Add the same to LinkedIn
+
+### 5. Check the order of things for a PM reader
+
+- [ ] Home: project card summaries say what I _did_, not only what the site is (e.g. "Planned and built a studio website with a real client")
+- [ ] Projects page order: PM-strongest case studies first
+- [ ] PM CV is the first CV link everywhere, dev CV second
+- [ ] Update the dev CV (`public/karin-tomazic-cv.pdf`, still the 19 Nov version)
+
+### 6. Manual checks (accessibility is part of my story, so it must hold up)
+
+- [ ] Whole site usable with keyboard only
+- [ ] Works at 200% zoom and on a 320px wide screen
+- [ ] Screen reader check with Orca on Home and one project page
+- [ ] Lighthouse 95+ on Home and one project page (Performance, Accessibility, Best Practices, SEO)
+
+### 7. After launch
+
+- [ ] Test the link preview with LinkedIn Post Inspector
+- [ ] LinkedIn: site in Featured, banner with the URL, first post about the site
+- [ ] Merge tattoobyjs `upgrade` into its main branch
+- [ ] Decide what to do with `CONTENT.md` (old first-draft notes): delete it or add it to `.gitignore`
+
+### Optional, later
+
+- [ ] Playwright + `@axe-core/playwright` tests on every page
+- [ ] GitHub Actions running lint, check and build on every push
+- [ ] Slovenian version of the site, if local Maribor employers prefer it
+
+---
+
+## Original plan (November 2026), with status
+
+Kept so I can see how the plan changed. Ticked items were checked in the code on 3 Dec.
+
+**What changed since then:** I moved from frontend to project management (decided 30 Nov), so the site was repositioned. react-onboarding-nextjs was replaced by Fitapp. The site has no React islands, so the island and Storybook items no longer apply here; that testing proof lives in the linked project repos (tattoobyjs has Storybook + axe tests).
+
+### Phase 1: Setup
+
+- [x] Create the Astro project
+- [x] Add integrations: Tailwind, React, sitemap
 - [x] `git init` + first commit
 - [x] Create a public GitHub repo and push
 - [x] Prettier + ESLint (incl. `eslint-plugin-jsx-a11y` and `eslint-plugin-astro`)
-- [ ] Clean out the starter files (Welcome component, demo assets)
+- [x] Clean out the starter files
 
-✅ Checkpoint: site runs locally (`npm run dev`), first commit on GitHub.
-
-## Phase 2: Content and design (days 3–7)
-
-Write the text first, then design around it.
+### Phase 2: Content and design
 
 **Content**
 
-- [ ] Hero: one sentence on who I am and what I do
-- [ ] About: environmental engineering → WordPress → Drupal → React/TypeScript → AI-first workflow
-- [ ] Case study: tattoobyjs
-- [ ] Case study: react-onboarding-nextjs (Storybook, Vitest, Playwright, 59 stories)
-- [ ] Case study: iobi (draft now, publish when live)
-- [ ] "How I work" page: AI-assisted workflow + testing + accessibility
-- [ ] CV as PDF
-
-Each case study: problem / what it is · my role and stack · 2–3 key decisions · how I used AI and checked the output · testing and accessibility · screenshots + live and GitHub links.
+- [x] Hero: one sentence on who I am and what I do (now with the PM direction)
+- [x] About: environmental engineering → WordPress → Drupal → React/TypeScript → AI workflow → project management
+- [x] Case study: tattoobyjs
+- [ ] ~~Case study: react-onboarding-nextjs~~ → replaced by Fitapp (all sections written 3 Dec)
+- [ ] Case study: iobi (draft now, publish when live) → see Next steps 1
+- [x] "How I work" page (now starts with planning, Jira and sprints)
+- [x] CV as PDF (PM CV and dev CV)
 
 **Design**
 
-- [ ] Moodboard: collect 5–10 portfolios/sites I like and note why
-- [ ] Pick fonts (max 2) and a type scale
-- [ ] Color palette with light and dark mode, all text pairs passing WCAG AA contrast (4.5:1)
-- [ ] Spacing scale and a few components: button, link, card, tag
-- [ ] Wireframe Home + Project page (paper, Figma or Claude Design)
-- [ ] Put tokens into Tailwind config / CSS variables
+- [ ] Moodboard: 5–10 sites I like, with notes on why _(only I know if I did this)_
+- [ ] Wireframe Home + Project page _(only I know; I built 3 live design options instead)_
+- [x] 3 design options built and compared, "glass" (design-2) chosen
+- [x] Fonts: max 2 (Fraunces for headings, DM Sans for text)
+- [x] Color palette with all text pairs passing WCAG AA (checked 3 Dec: lowest is teal on light blue at 4.9:1, needs 4.5:1). Light mode only, see dark mode below
+- [ ] Components: card is done (`ProjectCard.astro`), button, link and tag are still plain Tailwind classes
+- [x] Tokens as CSS variables in `src/styles/global.css` (`@theme`)
 
-✅ Checkpoint: all text in Markdown files, design tokens defined, wireframes done.
+### Phase 3: Build the pages
 
-## Phase 3: Build the pages (week 2)
+- [x] Base layout: header, footer, skip-to-content link, landmarks
+- [x] Home: hero, intro, featured projects, tech stack
+- [x] Projects: list + one page per project via Astro content collections
+- [x] About: story + experience timeline
+- [x] How I work
+- [x] Contact: email, LinkedIn and GitHub links (contact section on Home)
+- [x] 404 page
+- [ ] ~~React island: dark mode toggle~~ → dropped: not needed for the goal, can come back later
+- [ ] ~~React island: project filter by tech~~ → dropped: only 3–4 projects, and PM readers don't filter by tech
 
-- [ ] Base layout: header, footer, **skip-to-content link**, landmarks (`header`, `nav`, `main`, `footer`)
-- [ ] Home: hero, short intro, featured projects, tech stack
-- [ ] Projects: list + one page per project via **Astro content collections**
-- [ ] About: story + experience timeline
-- [ ] How I work
-- [ ] Contact: email + LinkedIn + GitHub links (no form for now)
-- [ ] 404 page
-- [ ] React island: dark mode toggle (accessible button, remembers choice, respects system setting)
-- [ ] React island: project filter by tech (keyboard friendly, announces results to screen readers)
+**Accessibility while building** (checked 3 Dec in all 7 built pages)
 
-**Accessibility while building**
+- [x] Semantic HTML first, ARIA only where needed (menu, current page, section and icon labels, pause button)
+- [x] Visible focus styles on everything interactive (`:focus-visible`, navy, 9.4:1)
+- [x] Logical heading order, one `h1` per page
+- [x] Meaningful alt text on all images (empty `alt=""` for tech logos, because the name is written next to them)
+- [x] Respect `prefers-reduced-motion` for any animation, plus a pause button for the moving logo strip
+- [ ] Works at 200% zoom and on 320px wide screens → see Next steps 6
 
-- [ ] Semantic HTML first, ARIA only when needed
-- [ ] Visible focus styles on everything interactive
-- [ ] Logical heading order (one `h1` per page)
-- [ ] Meaningful alt text on all images
-- [ ] Respect `prefers-reduced-motion` for any animation
-- [ ] Works at 200% zoom and on 320px wide screens
+### Phase 4: Quality
 
-✅ Checkpoint: all pages work on desktop and mobile, fully usable with keyboard only.
+- [ ] ~~Storybook for the React components~~ → no React components on this site
+- [ ] ~~Vitest + React Testing Library tests for the islands~~ → no islands
+- [ ] Playwright smoke tests → optional, later
+- [ ] Automated accessibility checks with `@axe-core/playwright` → optional, later
+- [ ] Manual check with Orca → see Next steps 6
+- [ ] GitHub Actions: lint + tests on every push → optional, later
+- [ ] Lighthouse 95+ → see Next steps 6
+- [x] SEO: titles, descriptions, Open Graph image, sitemap, robots.txt
+- [x] README
 
-## Phase 4: Quality = proof (week 3)
+### Phase 5: Go live
 
-- [ ] Storybook for the React components (+ `@storybook/addon-a11y`)
-- [ ] Vitest + React Testing Library tests for the islands
-- [ ] Playwright smoke tests: pages load, navigation, filter, dark mode
-- [ ] Automated accessibility checks with `@axe-core/playwright` on every page
-- [ ] Manual check with a screen reader (Orca on Linux) on Home and one project page
-- [ ] GitHub Actions: lint + tests on every push
-- [ ] Lighthouse 95+ (Performance, Accessibility, Best Practices, SEO)
-- [ ] SEO: titles, descriptions, Open Graph images, sitemap, robots.txt
-- [ ] README: architecture, testing, accessibility approach
+- [x] Find out the Hetzner setup → Cloud server with Coolify
+- [x] `npm run build` → static files in `dist/`
+- [x] Serve the site → Docker + nginx on Coolify
+- [x] Point karintomazic.com DNS to it, HTTPS working
+- [x] Automatic deploy → Coolify deploys on every push to `main`
 
-✅ Checkpoint: green CI badge, Lighthouse 95+, zero axe violations.
+### After launch
 
-## Phase 5: Go live (week 4)
-
-- [ ] Find out the Hetzner setup: Cloud server (VPS) or Webhosting?
-- [ ] `npm run build` → static files in `dist/`
-- [ ] Serve the site (Caddy/nginx on a VPS, or upload to webhosting)
-- [ ] Point karintomazic.com DNS to it, HTTPS working
-- [ ] Optional: automatic deploy from GitHub Actions
-
-✅ Checkpoint: karintomazic.com live with HTTPS.
-
-## After launch
-
-- [ ] December: publish the iobi case study when it's live
-- [ ] LinkedIn to-do list (Featured, Projects, banner with URL, education + Udemy certificates, first post)
-- [ ] Optional: small NestJS API project + case study
+- [ ] Publish the iobi case study when it's live → see Next steps 1
+- [ ] LinkedIn to-do list → see Next steps 7
+- [ ] ~~Optional: small NestJS API project + case study~~ → dropped: not needed for PM roles
