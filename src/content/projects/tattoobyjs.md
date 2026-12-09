@@ -20,7 +20,7 @@ A website for a tattoo studio in Maribor, Slovenia. Visitors can browse the port
 
 The artist is a friend of a friend, who recommended me. He had opened the studio about a year earlier and had no website yet, so I built it from scratch: I designed it together with him, then developed and deployed it myself.
 
-After the first version went live, I rebuilt the code underneath. It looks the same to visitors, but it's now in strict TypeScript, every component has Storybook stories and tests, and it went through a full accessibility pass.
+After the first version went live, I rebuilt the code underneath. It looks the same to visitors, but it's now in strict TypeScript, every component has Storybook stories and tests, and it went through a full accessibility pass. After that I did a code review for bugs, security and performance, and the site now loads much faster.
 
 ## How I ran the project
 
@@ -36,12 +36,21 @@ I was the only person on the project, so I also managed it, from the first call 
 
 - **PocketBase as the backend.** One small self-hosted binary gives a database, file uploads and an admin panel. The studio manages all the content in 12 collections, so I didn't have to build a custom CMS.
 - **Self-hosted on my own server.** The Next.js app and PocketBase both run in Coolify on my Hetzner server, so the client only pays for the domain name.
-- **Typed data in one place.** Every PocketBase collection has a TypeScript type, so `usePocketBase("faq")` returns typed FAQ records, and a typo in a collection name is a compile error.
-- **Tests that don't need a backend.** MSW fakes the PocketBase API, so Storybook and the tests run without a server, including the states that are hard to reproduce on the live site: empty content, missing images and load errors.
+- **Pages rendered on the server.** Each page fetches its content on the server and is cached for 60 seconds, so visitors get finished HTML instead of an empty page that loads its content afterwards. When the studio changes something, it shows up on the site within a minute.
+- **Typed data in one place.** Every PocketBase collection has a TypeScript type, so `fetchCollection("faq")` returns typed FAQ records, and a typo in a collection name is a compile error.
+- **Pages split into data and view.** Each page has two parts: one fetches the content, the other only displays it. This means Storybook and the tests can show any page with test data, without a backend, including the states that are hard to reproduce on the live site: empty content, missing images and a load error.
+
+## Performance and security
+
+- **Optimized images.** The photos are served through the Next.js image optimizer as WebP, in the size each screen needs. The hero photo went from 1.09 MB to 85 KB on a phone.
+- **Self-hosted font.** The heading font is served from the site itself, so the build doesn't depend on Google Fonts.
+- **Lighthouse on mobile:** 98 for performance, 100 for best practices and 100 for SEO.
+- **Safe content from the CMS.** The rich text the studio writes in PocketBase is sanitized with DOMPurify before it's shown on the page.
+- **Security headers.** A Content Security Policy and other headers limit where the site can load scripts, images and fonts from, and stop other sites from embedding it.
 
 ## Testing and accessibility
 
-- **16 Storybook story files** cover every component and page, in loaded, empty and missing-image states.
+- **43 Storybook stories in 17 files** cover every component and page, in loaded, empty and missing-image states, plus the error page.
 - **Interaction tests** check behaviour such as opening FAQ answers, the mobile menu and the keyboard controls.
 - **Every story is an accessibility test.** axe runs on each one, and a violation fails the test.
 - **Keyboard and screen readers:** a skip link, a `<main>` landmark, a mobile menu that closes with Escape and returns focus, and FAQ answers that screen readers skip while they're closed.
@@ -58,6 +67,7 @@ I built the first version by hand, without AI. For the upgrade, I used Claude as
 - **Storybook.** It wrote the boilerplate for the stories, and I added the stories each component needed.
 - **Accessibility.** I did all the testing myself. Claude helped me check if I'd missed anything.
 - **README.** It helped me write the documentation.
+- **Code review.** Later, I asked Claude to review the whole project for bugs, security issues and bad practice. I decided which fixes to make, and reviewed every change before it went live.
 
 ## What I learned
 
