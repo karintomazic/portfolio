@@ -54,8 +54,23 @@ Next.js 16 (App Router, Server Actions), React 19, TypeScript, Drizzle ORM with 
 - **A personal food library.** Each food is saved once with its macros per 100 g, then logged by grams. The macros are copied into each log entry, so editing a food later doesn't change past days.
 - **Local dates, not UTC timestamps.** Days are stored as the local date, so a late-night snack doesn't land on the wrong day. The time zone is a `TIMEZONE` setting (mine is Europe/Ljubljana), so copies work anywhere.
 - **Simple, secure access.** It's a single-user app, so instead of a full auth system it uses one password and a long-lived cookie. The Apple Watch sync has its own token. Both are checked with constant-time comparison. The sync rejects every request if no token is set, and only accepts dates that really exist.
-
 - **It feels like an app on the phone.** When the home screen app is reopened, it refreshes its data, and if a new version was deployed it reloads itself.
+
+## Security and code review
+
+In December I asked Claude to review the whole project for bugs, security issues and bad practice. I decided which fixes to make, in which order, and reviewed every change before it went live:
+
+- **Security updates.** Next.js was updated to a version without its known security problems.
+- **No password guessing.** After 5 wrong passwords in 15 minutes, the login locks for 15 minutes. Devices that are already logged in keep working.
+- **A safer login cookie.** The cookie is made with scrypt, a slow hash, so the password can't be guessed from a copied cookie.
+- **Security headers.** A Content Security Policy only lets the app load scripts, styles, images and fonts from itself, and no other site can show it in a frame.
+- **Checks on the server.** The server checks every number itself, instead of trusting the browser, so a negative weight or an empty 0 g entry can't be saved.
+
+It also found bugs that I fixed:
+
+- **A missing or repeated day.** Around the clock changes in spring and autumn, the History and Weight lists skipped a day or showed one twice, because they counted back in 24-hour steps. They now take the dates from the calendar.
+- **A food that silently wasn't saved.** Saving a food with a name already in the library did nothing. Now the form says why, and keeps what was typed.
+- **One tap deleted an entry.** Deleting now asks first, with the focus on Cancel, so a mis-tap on the phone can't remove anything.
 
 ## How I used AI
 
@@ -63,12 +78,13 @@ I built Fitapp with Claude Code. I decided what the app needed and how it should
 
 ## Testing and accessibility
 
-I use the app every day on my phone, so I test it by hand all the time. In December I also added 93 automated tests:
+I use the app every day on my phone, so I test it by hand all the time. In December I also added automated tests, now 112 with Vitest plus the Playwright page tests:
 
-- **Unit tests** (Vitest) for the logic that is easy to get wrong: local dates and time zones, macros per gram, numbers typed with a comma, the login cookie and the Apple Watch sync.
+- **Unit tests** (Vitest) for the logic that is easy to get wrong: local dates and time zones (including the days the clocks change), macros per gram, numbers typed with a comma, the login cookie and the Apple Watch sync.
+- **Server action tests** with a fake database, for adding foods and logging weight, so they never touch real data.
 - **Component tests** (React Testing Library) for the parts that do something: the dark mode switch, the sync key generator and the refresh when the app reopens.
 - **Storybook** with a story for every component, in light and dark mode. Every story is also a test: axe fails it if it finds an accessibility problem, colour contrast included.
-- **Playwright** opens the public pages on desktop and phone sizes, runs axe on them in both themes, and checks that private pages stay private.
+- **Playwright** opens the public pages on desktop and phone sizes, runs axe on them in both themes, and checks that private pages stay private and that the security headers are sent.
 
 In the same round I fixed the accessibility problems:
 
